@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "three or more Hamiltonian terms compensate collectively, without their actions splitting into separately cancelling pairs.",
+      "id": "fixed-decomposition-collective-cancellation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (N m : ℕ) (H : Fin m → ASOperator N) (ψ : ASQubitBasis N → ℂ),\n    3 ≤ N ∧ 3 ≤ m ∧\n    (∀ i, (H i).IsHermitian ∧ ASGenuineBond (H i)) ∧\n    (∑ b, Complex.normSq (ψ b)) = 1 ∧\n    (∑ i : Fin m, H i) ≠ 0 ∧\n    (∑ i : Fin m, H i *ᵥ ψ) = 0 ∧\n    (∀ i, H i *ᵥ ψ ≠ 0) ∧\n    (∀ terms : Finset (Fin m), terms.Nonempty → terms ≠ Finset.univ →\n      (∑ i ∈ terms, H i *ᵥ ψ) ≠ 0) ∧\n    ASNoProductCuts ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06ecc6e63bcf97355586f1a6871409871e034987",
+  "reading": {
+    "en": {
+      "contribution": "The statement tests collective cancellation at the level of a declared physical local decomposition, so regrouping the Hamiltonian cannot decide the question.",
+      "credit": "Antipin and Sengupta pose this question and cite related mechanisms. Dooley constructs annihilating differences of two local Pauli factors. Nicolau, Ljubotina and Serbyn construct interference zero modes, including a diamond in which two active facilitated hops cancel. Solano-Carrillo, Franco and Silva-Valencia describe the related spin-current interaction.",
+      "motivation": "Local Hamiltonian terms can annihilate a state in opposing pairs. The source asks whether a genuinely collective construction is possible.",
+      "statement": "Does there exist a simple geometrically local Hamiltonian with a fixed decomposition into at least three local terms and a state on which the term actions cancel collectively, without splitting into separately cancelling pairs?",
+      "title": "Collective cancellation of local spin Hamiltonian terms"
+    },
+    "zh": {
+      "contribution": "命题在给定的物理局域分解上检验集体抵消，重新组合哈密顿量的项不能替代这一检验。",
+      "credit": "问题由 Antipin 与 Sengupta 提出，原文也指出了相关机制。Dooley 用两个局域 Pauli 因子之差构造湮灭态的算符。Nicolau、Ljubotina 与 Serbyn 构造了干涉零模，其中菱形例的两个活跃受限跃迁相互抵消。Solano-Carrillo、Franco 与 Silva-Valencia 讨论了相关自旋流相互作用。",
+      "motivation": "局域哈密顿量各项可以在某个态上成对抵消。原文询问是否存在真正集体抵消的构造。",
+      "statement": "是否存在一个简单的几何局域哈密顿量、一个固定的至少三项局域分解以及一个态，使这些项在该态上的作用集体抵消，并且这些作用不能分拆成分别抵消的二元组？",
+      "title": "局域自旋哈密顿量各项的集体抵消"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-160720-6FF7-LocalHamiltonianCollectiveCancellation",
+  "review_scope": {
+    "boundary_cases": "The chain has six sites and twelve declared terms. Each local block and the total Hamiltonian have a checked nonzero entry.",
+    "correspondence": {
+      "conclusion": "Such a local Hamiltonian, decomposition and state exist.",
+      "correspondence": "The same physical tensor summands witness local support and collective cancellation. Since there are at least three labels, any cancelling pair would contradict the proper-subset clause.",
+      "definitions": "Use the declared Hermitian bond blocks, their spectator-identity embeddings and the same labels for every sum. Each two-qubit block is nonzero and both partial traces vanish. A cancelling pair would give a zero sum on a proper two-element subset.",
+      "hypotheses": "Use a normalized state and a fixed finite list of Hermitian nearest-neighbor terms on a periodic qubit chain. Each local two-qubit block is nonzero and has two zero partial traces. The total Hamiltonian is nonzero and annihilates the state. Each nonempty proper subset of term actions has nonzero sum, which rules out a partition into cancelling pairs. The state is entangled across every nontrivial cut.",
+      "reviewer": "site-review-8erKh2egYI1_NADAy3zUNmEHY2G22vAspVfVT5qTPDw",
+      "scope": "The source asks for one fixed-decomposition existence result. The additional genuine-bond, nonzero-Hamiltonian, proper-subset and all-cut conditions specify the stronger witness verified here.",
+      "source_statement": "Does there exist a simple geometrically local Hamiltonian with a fixed decomposition into at least three local terms and a state on which the term actions cancel collectively, without splitting into separately cancelling pairs?"
+    },
+    "dependencies": "The flat target binds the actual complex matrices, state, bond embeddings, and every term-action sum. The verified proof uses the weighted cyclic Pauli witness. The imported audit derives the exact no-pair consequence.",
+    "domains": "Finite periodic chains of at least three qubits, with nearest-neighbor operators on adjacent tensor factors.",
+    "nonvacuity": "The normalized one-excitation state is annihilated by the nonzero sum of twelve genuine bond operators. The proper-subset condition rules out a pair even with an even number of labels.",
+    "preparer": "site-publication-06ecc6e63bcf97355586f1a6871409871e034987",
+    "reviewer": "site-review-8erKh2egYI1_NADAy3zUNmEHY2G22vAspVfVT5qTPDw",
+    "source_sha256": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3",
+    "target_digest": "73fb42775b9f480e6ebb437c68a528487206452823213e63ebbdc727e892d615"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Konstantin Antipin",
+      "Richik Sengupta"
+    ],
+    "locator": "§V, p. 14, final open-direction paragraph, sentences 3–4",
+    "path": "README.md",
+    "prior_credit": "Antipin and Sengupta pose this question and cite related mechanisms. Dooley constructs annihilating differences of two local Pauli factors. Nicolau, Ljubotina and Serbyn construct interference zero modes, including a diamond in which two active facilitated hops cancel. Solano-Carrillo, Franco and Silva-Valencia describe the related spin-current interaction.",
+    "revision": "06ecc6e63bcf97355586f1a6871409871e034987",
+    "sha256": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3"
+  },
+  "source_digest": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3",
+  "sources": {
+    "README.md": {
+      "sha256": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.LinearAlgebra.Matrix.Hermitian\n\nopen scoped BigOperators Matrix\n\nabbrev ASQubitBasis (N : ℕ) := Fin N → Bool\nabbrev ASOperator (N : ℕ) := Matrix (ASQubitBasis N) (ASQubitBasis N) ℂ\n\ndef asPeriodicNext {N : ℕ} (j : Fin N) : Fin N :=\n  ⟨(j.val + 1) % N, Nat.mod_lt _ (Nat.zero_lt_of_lt j.isLt)⟩\n\n/-- A nonzero two-site block with both partial traces zero, embedded\non its oriented nearest-neighbor bond by the spectator identity. -/\ndef ASGenuineBond {N : ℕ} (H : ASOperator N) : Prop :=\n  ∃ (j : Fin N) (K : Matrix (Bool × Bool) (Bool × Bool) ℂ),\n    j ≠ asPeriodicNext j ∧ K ≠ 0 ∧\n    (∀ r c : Bool, (∑ b : Bool, K (b, r) (b, c)) = 0) ∧\n    (∀ r c : Bool, (∑ b : Bool, K (r, b) (c, b)) = 0) ∧\n    (∀ row col : ASQubitBasis N,\n      H row col =\n        K (row j, row (asPeriodicNext j)) (col j, col (asPeriodicNext j)) *\n          ∏ k ∈ (Finset.univ.erase j).erase (asPeriodicNext j),\n            if col k = row k then (1 : ℂ) else 0)\n\n/-- No factorization across any nontrivial bipartition of the sites. -/\ndef ASNoProductCuts {N : ℕ} (ψ : ASQubitBasis N → ℂ) : Prop :=\n  ∀ left : Finset (Fin N), left.Nonempty → left ≠ Finset.univ →\n    ¬ (∃ (f : (↥left → Bool) → ℂ)\n         (g : (↥((Finset.univ : Finset (Fin N)) \\ left) → Bool) → ℂ),\n      ∀ bits : ASQubitBasis N,\n        ψ bits = f (fun j => bits j.val) * g (fun j => bits j.val))\n\n/-- A strengthened collective-cancellation existential for the local\ndecomposition question in Antipin and Sengupta, arXiv:2610.20846v1, p. 14. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (N m : ℕ) (H : Fin m → ASOperator N) (ψ : ASQubitBasis N → ℂ),\n    3 ≤ N ∧ 3 ≤ m ∧\n    (∀ i, (H i).IsHermitian ∧ ASGenuineBond (H i)) ∧\n    (∑ b, Complex.normSq (ψ b)) = 1 ∧\n    (∑ i : Fin m, H i) ≠ 0 ∧\n    (∑ i : Fin m, H i *ᵥ ψ) = 0 ∧\n    (∀ i, H i *ᵥ ψ ≠ 0) ∧\n    (∀ terms : Finset (Fin m), terms.Nonempty → terms ≠ Finset.univ →\n      (∑ i ∈ terms, H i *ᵥ ψ) ≠ 0) ∧\n    ASNoProductCuts ψ\n",
+    "state": "preparing",
+    "target_digest": "73fb42775b9f480e6ebb437c68a528487206452823213e63ebbdc727e892d615"
+  },
+  "target_id": "proposition"
+}
