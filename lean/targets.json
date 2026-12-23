@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-160720-6FF7-LocalHamiltonianCollectiveCancellation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "73fb42775b9f480e6ebb437c68a528487206452823213e63ebbdc727e892d615",
+      "source": {
+        "revision": "06ecc6e63bcf97355586f1a6871409871e034987",
+        "path": "README.md",
+        "sha256": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3",
+        "authors": [
+          "Konstantin Antipin",
+          "Richik Sengupta"
+        ],
+        "locator": "§V, p. 14, final open-direction paragraph, sentences 3–4",
+        "prior_credit": "Antipin and Sengupta pose this question and cite related mechanisms. Dooley constructs annihilating differences of two local Pauli factors. Nicolau, Ljubotina and Serbyn construct interference zero modes, including a diamond in which two active facilitated hops cancel. Solano-Carrillo, Franco and Silva-Valencia describe the related spin-current interaction."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a simple geometrically local Hamiltonian with a fixed decomposition into at least three local terms and a state on which the term actions cancel collectively, without splitting into separately cancelling pairs?",
+          "title": "Collective cancellation of local spin Hamiltonian terms",
+          "value": "The statement tests collective cancellation at the level of a declared physical local decomposition, so regrouping the Hamiltonian cannot decide the question."
+        },
+        "zh": {
+          "statement": "是否存在一个简单的几何局域哈密顿量、一个固定的至少三项局域分解以及一个态，使这些项在该态上的作用集体抵消，并且这些作用不能分拆成分别抵消的二元组？",
+          "title": "局域自旋哈密顿量各项的集体抵消",
+          "value": "命题在给定的物理局域分解上检验集体抵消，重新组合哈密顿量的项不能替代这一检验。"
+        }
+      }
+    }
+  }
 }
