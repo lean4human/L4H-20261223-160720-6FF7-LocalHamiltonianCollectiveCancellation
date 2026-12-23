@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the minimal supported size three, the ring closes from the last site to the first. All three singleton and all three two-element subcollections were checked with exact integer coefficients.",
+      "clause": "fixed-decomposition-collective-cancellation",
+      "conclusion": "The three term actions are successive oriented differences around a cycle. Their full sum vanishes, and each proper subcollection has a nonzero boundary.",
+      "definitions": "The spectator identity places each Hermitian two-qubit block on one oriented periodic bond. Each partial trace sums over the matching qubit indices and vanishes for the chosen off-diagonal block.",
+      "dependencies": "The matrix embedding, partial traces and all subset sums are checked by finite arithmetic on the three-site model. Conjugate transpose negates the imaginary coefficient and exchanges its two entries, preserving the Hermitian block.",
+      "hypotheses": "The population of the three one-excitation basis states gives squared norm one. The block has nonzero off-diagonal entries and its two-site support meets the distinct-neighbor requirement.",
+      "nonvacuity": "The summed Hamiltonian maps a localized excitation to two different neighbors with opposite signs. The all-cut entanglement check uses a nonzero two-by-two coefficient determinant on each cut.",
+      "quantifiers": "The target asks for a finite chain, a finite list of at least three terms and one normalized state. A three-site ring supplies the finite indices.",
+      "scope_and_credit": "Antipin and Sengupta pose the fixed-decomposition question in the source. The target's additional chain and entanglement conditions specify a stronger witness. The cited spin-current form motivates the local block used in the independent check.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea9b489e0a59cd86517a663d6b754af833843a9ec5ca9954d38e7b2ee984c56c",
+  "repository": "lean4human/L4H-20261223-160720-6FF7-LocalHamiltonianCollectiveCancellation",
+  "reviewer_operation": "site-review-8erKh2egYI1_NADAy3zUNmEHY2G22vAspVfVT5qTPDw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the assigned collective-cancellation leaf and checked the pinned source bytes and the corresponding discussion on PDF pages fourteen and fifteen at https://arxiv.org/pdf/2610.20846v1. The final open-direction paragraph asks for collective action of three or more terms in a fixed local decomposition. The larger-block and diagrammatic remarks suggest techniques for this direction. The single assigned point captures that direction. Its published assumptions specify a strengthened constructive instance using a periodic qubit chain, genuine nonzero two-site blocks and entanglement across each cut. The independent witness satisfies the extra conditions, so it answers the source existence question affirmatively. Both publication languages state the same extra assumptions. I measured the manuscript and Lean digests and elaborated the assigned input.",
+  "source_digest": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3",
+  "target_id": "proposition"
+}
