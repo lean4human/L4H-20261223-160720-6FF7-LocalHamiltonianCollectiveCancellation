@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "73fb42775b9f480e6ebb437c68a528487206452823213e63ebbdc727e892d615",
-      "source": {
-        "revision": "06ecc6e63bcf97355586f1a6871409871e034987",
-        "path": "README.md",
-        "sha256": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3",
-        "authors": [
-          "Konstantin Antipin",
-          "Richik Sengupta"
-        ],
-        "locator": "§V, p. 14, final open-direction paragraph, sentences 3–4",
-        "prior_credit": "Antipin and Sengupta pose this question and cite related mechanisms. Dooley constructs annihilating differences of two local Pauli factors. Nicolau, Ljubotina and Serbyn construct interference zero modes, including a diamond in which two active facilitated hops cancel. Solano-Carrillo, Franco and Silva-Valencia describe the related spin-current interaction."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a simple geometrically local Hamiltonian with a fixed decomposition into at least three local terms and a state on which the term actions cancel collectively, without splitting into separately cancelling pairs?",
@@ -36,7 +23,44 @@
           "title": "局域自旋哈密顿量各项的集体抵消",
           "value": "命题在给定的物理局域分解上检验集体抵消，重新组合哈密顿量的项不能替代这一检验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The chain has six sites and twelve declared terms. Each local block and the total Hamiltonian have a checked nonzero entry.",
+        "correspondence": {
+          "conclusion": "Such a local Hamiltonian, decomposition and state exist.",
+          "correspondence": "The same physical tensor summands witness local support and collective cancellation. Since there are at least three labels, any cancelling pair would contradict the proper-subset clause.",
+          "definitions": "Use the declared Hermitian bond blocks, their spectator-identity embeddings and the same labels for every sum. Each two-qubit block is nonzero and both partial traces vanish. A cancelling pair would give a zero sum on a proper two-element subset.",
+          "hypotheses": "Use a normalized state and a fixed finite list of Hermitian nearest-neighbor terms on a periodic qubit chain. Each local two-qubit block is nonzero and has two zero partial traces. The total Hamiltonian is nonzero and annihilates the state. Each nonempty proper subset of term actions has nonzero sum, which rules out a partition into cancelling pairs. The state is entangled across every nontrivial cut.",
+          "reviewer": "site-review-8erKh2egYI1_NADAy3zUNmEHY2G22vAspVfVT5qTPDw",
+          "scope": "The source asks for one fixed-decomposition existence result. The additional genuine-bond, nonzero-Hamiltonian, proper-subset and all-cut conditions specify the stronger witness verified here.",
+          "source_statement": "Does there exist a simple geometrically local Hamiltonian with a fixed decomposition into at least three local terms and a state on which the term actions cancel collectively, without splitting into separately cancelling pairs?"
+        },
+        "dependencies": "The flat target binds the actual complex matrices, state, bond embeddings, and every term-action sum. The verified proof uses the weighted cyclic Pauli witness. The imported audit derives the exact no-pair consequence.",
+        "domains": "Finite periodic chains of at least three qubits, with nearest-neighbor operators on adjacent tensor factors.",
+        "evidence": {
+          "audit_sha256": "c14067dcc9987a9f3973eab8fefca6ac03513d8a5b086fc3d2646aec5aa1c4f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea9b489e0a59cd86517a663d6b754af833843a9ec5ca9954d38e7b2ee984c56c"
+        },
+        "nonvacuity": "The normalized one-excitation state is annihilated by the nonzero sum of twelve genuine bond operators. The proper-subset condition rules out a pair even with an even number of labels.",
+        "preparer": "site-publication-06ecc6e63bcf97355586f1a6871409871e034987",
+        "reviewer": "site-review-8erKh2egYI1_NADAy3zUNmEHY2G22vAspVfVT5qTPDw",
+        "source_sha256": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3",
+        "target_digest": "73fb42775b9f480e6ebb437c68a528487206452823213e63ebbdc727e892d615"
+      },
+      "source": {
+        "authors": [
+          "Konstantin Antipin",
+          "Richik Sengupta"
+        ],
+        "locator": "§V, p. 14, final open-direction paragraph, sentences 3–4",
+        "path": "README.md",
+        "prior_credit": "Antipin and Sengupta pose this question and cite related mechanisms. Dooley constructs annihilating differences of two local Pauli factors. Nicolau, Ljubotina and Serbyn construct interference zero modes, including a diamond in which two active facilitated hops cancel. Solano-Carrillo, Franco and Silva-Valencia describe the related spin-current interaction.",
+        "revision": "06ecc6e63bcf97355586f1a6871409871e034987",
+        "sha256": "34414094307a16f49254f8e8b305842a1938b44ad2f71f7bb145c388d100b0b3"
+      },
+      "state": "ready",
+      "target_digest": "73fb42775b9f480e6ebb437c68a528487206452823213e63ebbdc727e892d615"
     }
   }
 }
